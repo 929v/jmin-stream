@@ -1,0 +1,17 @@
+[package]
+name = "jmin-stream"
+version = "0.1.0"
+edition = "2021"
+authors = ["Maya Bennett"]
+description = "Streaming JSON minifier that preserves object key order."
+license = "MIT"
+
+[lib]
+name = "jmin_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "jmin"
+path = "src/main.rs"
+
+[dependencies]
