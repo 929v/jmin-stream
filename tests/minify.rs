@@ -30,3 +30,9 @@ fn reads_from_any_reader() {
     assert_eq!(written, 8);
     assert_eq!(String::from_utf8(output).unwrap(), r#"{"n":42}"#);
 }
+
+#[test]
+fn rejects_unterminated_string() {
+    let error = minify_bytes(br#"{"a":"x"#).expect_err("must fail");
+    assert_eq!(error.kind(), std::io::ErrorKind::InvalidData);
+}
